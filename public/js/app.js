@@ -217,10 +217,29 @@ function updateCartPreview() {
   });
 }
 
+function atReorderLevel(p) {
+  return p.sellable <= p.reorderLevel;
+}
+
+function renderLowStock() {
+  var low = allProducts.filter(atReorderLevel).sort(function (a, b) {
+    return a.sellable - b.sellable;
+  });
+  document.getElementById('low-stock-count').textContent = '(' + low.length + ')';
+  var list = document.getElementById('low-stock-list');
+  list.textContent = '';
+  low.forEach(function (p) {
+    var row = document.createElement('li');
+    row.textContent = p.name + ' (' + p.sku + ') - ' + p.sellable + ' sellable / reorder at ' + p.reorderLevel;
+    list.appendChild(row);
+  });
+}
+
 function loadProducts() {
   get('/api/products', function (data) {
     if (!data) return;
     allProducts = data;
+    renderLowStock();
     renderCatalogTable();
     renderInventoryAuditTable();
   });
@@ -364,7 +383,7 @@ function renderInventoryAuditTable() {
       health = '<span class="stock-pill out">Depleted</span>';
     } else if (sellable <= 2) {
       health = '<span class="stock-pill low">Critical (1-2 Left)</span>';
-    } else if (sellable <= p.reorderLevel) {
+    } else if (atReorderLevel(p)) {
       health = '<span class="stock-pill low">Below Reorder (' + p.reorderLevel + ')</span>';
     }
 

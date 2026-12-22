@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="320" viewBox="0 0 1000 320" role="img" aria-labelledby="title">
+<title id="title">ShopLedger order flow</title>
+<style>text{font:16px sans-serif;fill:#143452;text-anchor:middle}.focus{fill:#ffedd5;stroke:#c2410c}rect{fill:#eff6ff;stroke:#7193af;rx:10}</style>
+<rect width="998" height="318" x="1" y="1" style="fill:white"/>
+<text style="font:bold 22px sans-serif" x="500" y="40">ShopLedger | POST /api/orders and /api/orders/:id/cancel</text>
+<rect x="20" y="120" width="174" height="104"/>
+<text x="107" y="150">Browser</text><text x="107" y="177">public/index.html</text><text x="107" y="204">public/js/app.js</text>
+<rect x="235" y="120" width="166" height="104"/>
+<text x="318" y="150">Express</text><text x="318" y="177">server.js</text><text x="318" y="204">routes/orders.js</text>
+<rect x="442" y="65" width="305" height="208"/>
+<text x="594" y="96">lib/pricing.js + lib/coupons.js</text>
+<rect class="focus" x="458" y="110" width="273" height="42"/>
+<text x="594" y="137">lib/inventory.js</text>
+<rect class="focus" x="458" y="162" width="273" height="42"/>
+<text x="594" y="189">lib/orders.js / cancel</text>
+<text x="594" y="230">lib/orders.js / add</text><text x="594" y="254">lib/ledger.js + lib/tax.js</text>
+<rect x="790" y="120" width="190" height="104"/>
+<text x="885" y="150">lib/store.js</text><text x="885" y="177">read / write</text><text x="885" y="204">data/db.json</text>
+<path d="M194 172H233l-9 -6m9 6l-9 6 M401 172H440l-9 -6m9 6l-9 6 M747 172H788l-9 -6m9 6l-9 6" stroke="#335675" stroke-width="2" fill="none"/>
+<text x="500" y="300">Ticket 3 | Inventory and cancellation highlighted in orange</text>
+</svg>
